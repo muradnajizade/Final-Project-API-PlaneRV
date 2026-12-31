@@ -126,7 +126,7 @@ namespace JetWay.Business.Services
                 return null;
             }
 
-            return await CreateDtoAsync(booking);
+            return CreateDto(booking);
         }
 
         public async Task<List<BookingDto>> GetByUserAsync(int userId)
@@ -140,7 +140,7 @@ namespace JetWay.Business.Services
 
             foreach (Booking booking in bookings)
             {
-                result.Add(await CreateDtoAsync(booking));
+                result.Add(CreateDto(booking));
             }
 
             return result;
@@ -179,7 +179,7 @@ namespace JetWay.Business.Services
 
             await _context.SaveChangesAsync();
 
-            return (await CreateDtoAsync(booking), null);
+            return (CreateDto(booking), null);
         }
 
         private async Task<BookingDto?> FindByPnrAsync(string pnr)
@@ -191,7 +191,7 @@ namespace JetWay.Business.Services
                 return null;
             }
 
-            return await CreateDtoAsync(booking);
+            return CreateDto(booking);
         }
 
         private IQueryable<Booking> GetBookingQuery()
@@ -209,7 +209,7 @@ namespace JetWay.Business.Services
                     .ThenInclude(f => f.Schedules);
         }
 
-        private async Task<BookingDto> CreateDtoAsync(Booking booking)
+        private BookingDto CreateDto(Booking booking)
         {
             Flight flight = booking.Flight;
             Schedule? schedule = FindSchedule(flight, booking.FlightDate);
@@ -250,7 +250,7 @@ namespace JetWay.Business.Services
                 });
             }
 
-            return await Task.FromResult(dto);
+            return dto;
         }
 
         private static Schedule? FindSchedule(Flight flight, DateOnly date)
