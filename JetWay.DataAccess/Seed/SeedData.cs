@@ -54,5 +54,19 @@ namespace JetWay.DataAccess.Seed
                 new Flight { Id = 8, Number = "GS 733", Airline = "Gulf Stream Air", Aircraft = "Airbus A330", BasePrice = 380, RouteId = 8, Status = FlightStatus.Active }
             };
         }
+
+        public static Schedule[] GetSchedules()
+        {
+            return new Schedule[]
+            {
+                new Schedule { Id = 1, FlightId = 1, DaysOfWeek = "1,2,3,4,5,6,7", DepartureTime = new TimeOnly(9, 15), ArrivalTime = new TimeOnly(11, 40), ValidFrom = new DateOnly(2027, 1, 1), ValidTo = new DateOnly(2027, 12, 31), IsActive = true },
+                new Schedule { Id = 2, FlightId = 2, DaysOfWeek = "1,2,3,4,5,6,7", DepartureTime = new TimeOnly(13, 0), ArrivalTime = new TimeOnly(15, 30), ValidFrom = new DateOnly(2027, 1, 1), ValidTo = new DateOnly(2027, 12, 31), IsActive = true },
+                new Schedule { Id = 3, FlightId = 3, DaysOfWeek = "1,3,5,7", DepartureTime = new TimeOnly(8, 0), ArrivalTime = new TimeOnly(9, 5), ValidFrom = new DateOnly(2027, 1, 1), ValidTo = new DateOnly(2027, 12, 31), IsActive = true },
+                new Schedule { Id = 4, FlightId = 4, DaysOfWeek = "2,4,6", DepartureTime = new TimeOnly(3, 10), ArrivalTime = new TimeOnly(6, 55), ValidFrom = new DateOnly(2027, 1, 1), ValidTo = new DateOnly(2027, 12, 31), IsActive = true },
+                new Schedule { Id = 5, FlightId = 5, DaysOfWeek = "5", DepartureTime = new TimeOnly(21, 45), ArrivalTime = new TimeOnly(2, 30), ValidFrom = new DateOnly(2027, 3, 1), ValidTo = new DateOnly(2027, 10, 31), IsActive = false },
+                new Schedule { Id = 6, FlightId = 6, DaysOfWeek = "1,4,6,7", DepartureTime = new TimeOnly(7, 20), ArrivalTime = new TimeOnly(10, 55), ValidFrom = new DateOnly(2027, 5, 1), ValidTo = new DateOnly(2027, 10, 15), IsActive = true },
+                new Schedule { Id = 7, FlightId = 7, DaysOfWeek = "3,6", DepartureTime = new TimeOnly(2, 15), ArrivalTime = new TimeOnly(6, 45), ValidFrom = new DateOnly(2027, 1, 1), ValidTo = new DateOnly(2027, 12, 31), IsActive = true }
+            };
+        }
     }
 }
