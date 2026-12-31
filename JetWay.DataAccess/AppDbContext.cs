@@ -36,6 +36,24 @@ namespace JetWay.DataAccess
                 .WithMany()
                 .HasForeignKey(r => r.ArrivalAirportId)
                 .OnDelete(DeleteBehavior.Restrict);
+
+            modelBuilder.Entity<Flight>()
+                .HasOne(f => f.Route)
+                .WithMany()
+                .HasForeignKey(f => f.RouteId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            modelBuilder.Entity<Booking>()
+                .HasOne(b => b.Flight)
+                .WithMany()
+                .HasForeignKey(b => b.FlightId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            modelBuilder.Entity<Booking>()
+                .HasOne(b => b.User)
+                .WithMany()
+                .HasForeignKey(b => b.UserId)
+                .OnDelete(DeleteBehavior.SetNull);
         }
     }
 }
