@@ -33,8 +33,8 @@ namespace JetWay.Business.Services
                 .Where(p => p.Booking.FlightId == flightId
                     && p.Booking.FlightDate == date
                     && p.Booking.Status != BookingStatus.Cancelled
-                    && p.SeatNumber != null)
-                .Select(p => p.SeatNumber!)
+                    && p.SeatNumber != "")
+                .Select(p => p.SeatNumber)
                 .ToListAsync();
 
             return new SeatMapDto
