@@ -1,3 +1,4 @@
+using JetWay.Business.Services;
 using JetWay.DataAccess;
 using Microsoft.EntityFrameworkCore;
 using Scalar.AspNetCore;
@@ -8,6 +9,9 @@ builder.Services.AddControllers();
 
 builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
+
+builder.Services.AddScoped<IAirportService, AirportService>();
+builder.Services.AddScoped<IFlightService, FlightService>();
 
 builder.Services.AddOpenApi();
 
