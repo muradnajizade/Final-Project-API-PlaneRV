@@ -1,6 +1,6 @@
 using JetWay.Business.DTOs;
 
-namespace JetWay.Business.Services
+namespace JetWay.Business.Services.Interfaces
 {
     public interface IAuthService
     {
