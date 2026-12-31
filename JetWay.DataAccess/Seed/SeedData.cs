@@ -24,5 +24,20 @@ namespace JetWay.DataAccess.Seed
                 new Airport { Id = 13, Code = "DOH", City = "Doha", Country = "Qatar" }
             };
         }
+
+        public static Route[] GetRoutes()
+        {
+            return new Route[]
+            {
+                new Route { Id = 1, DepartureAirportId = 1, ArrivalAirportId = 2, DistanceKm = 1830, DurationMinutes = 185, IsActive = true },
+                new Route { Id = 2, DepartureAirportId = 2, ArrivalAirportId = 1, DistanceKm = 1830, DurationMinutes = 190, IsActive = true },
+                new Route { Id = 3, DepartureAirportId = 1, ArrivalAirportId = 5, DistanceKm = 480, DurationMinutes = 60, IsActive = true },
+                new Route { Id = 4, DepartureAirportId = 1, ArrivalAirportId = 3, DistanceKm = 2350, DurationMinutes = 230, IsActive = true },
+                new Route { Id = 5, DepartureAirportId = 1, ArrivalAirportId = 12, DistanceKm = 2960, DurationMinutes = 285, IsActive = false },
+                new Route { Id = 6, DepartureAirportId = 1, ArrivalAirportId = 10, DistanceKm = 2120, DurationMinutes = 215, IsActive = true },
+                new Route { Id = 7, DepartureAirportId = 1, ArrivalAirportId = 4, DistanceKm = 4120, DurationMinutes = 390, IsActive = true },
+                new Route { Id = 8, DepartureAirportId = 1, ArrivalAirportId = 13, DistanceKm = 2260, DurationMinutes = 225, IsActive = true }
+            };
+        }
     }
 }
