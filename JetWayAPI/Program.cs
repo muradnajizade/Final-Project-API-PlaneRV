@@ -1,4 +1,5 @@
 using System.Text;
+using JetWay.Business.Seed;
 using JetWay.Business.Services;
 using JetWay.Business.Settings;
 using JetWay.DataAccess;
@@ -42,6 +43,13 @@ builder.Services.AddAuthorization();
 builder.Services.AddOpenApi();
 
 var app = builder.Build();
+
+using (IServiceScope scope = app.Services.CreateScope())
+{
+    AppDbContext context = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+    context.Database.Migrate();
+    AdminSeeder.Seed(context, builder.Configuration);
+}
 
 if (app.Environment.IsDevelopment())
 {
