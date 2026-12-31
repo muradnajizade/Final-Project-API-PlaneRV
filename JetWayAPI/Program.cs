@@ -3,6 +3,7 @@ using JetWay.Business.Seed;
 using JetWay.Business.Services;
 using JetWay.Business.Settings;
 using JetWay.DataAccess;
+using JetWayAPI.Transformers;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
@@ -40,7 +41,10 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
 
 builder.Services.AddAuthorization();
 
-builder.Services.AddOpenApi();
+builder.Services.AddOpenApi(options =>
+{
+    options.AddDocumentTransformer<BearerSecurityTransformer>();
+});
 
 var app = builder.Build();
 
