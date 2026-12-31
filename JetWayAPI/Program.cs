@@ -20,6 +20,9 @@ builder.Services.AddScoped<IFlightService, FlightService>();
 
 builder.Services.AddScoped<ISeatService, SeatService>();
 builder.Services.AddScoped<IBookingService, BookingService>();
+builder.Services.AddScoped<IRouteService, RouteService>();
+builder.Services.AddScoped<IAdminFlightService, AdminFlightService>();
+builder.Services.AddScoped<IScheduleService, ScheduleService>();
 builder.Services.AddScoped<IAuthService, AuthService>();
 
 builder.Services.Configure<JwtSettings>(builder.Configuration.GetSection("JwtSettings"));

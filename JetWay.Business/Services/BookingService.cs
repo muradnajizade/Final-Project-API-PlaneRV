@@ -129,6 +129,15 @@ namespace JetWay.Business.Services
             return CreateDto(booking);
         }
 
+        public async Task<List<BookingDto>> GetAllAsync()
+        {
+            List<Booking> bookings = await GetBookingQuery()
+                .OrderByDescending(b => b.CreatedAt)
+                .ToListAsync();
+
+            return bookings.Select(CreateDto).ToList();
+        }
+
         public async Task<List<BookingDto>> GetByUserAsync(int userId)
         {
             List<Booking> bookings = await GetBookingQuery()
