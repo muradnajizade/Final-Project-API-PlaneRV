@@ -1,3 +1,6 @@
 <Solution>
+  <Project Path="..\JetWay.Business\JetWay.Business.csproj" />
+  <Project Path="..\JetWay.DataAccess\JetWay.DataAccess.csproj" />
+  <Project Path="..\JetWay.Entities\JetWay.Entities.csproj" />
   <Project Path="JetWayAPI.csproj" />
 </Solution>
