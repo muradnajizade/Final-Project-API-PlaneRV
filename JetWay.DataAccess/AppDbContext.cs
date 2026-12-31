@@ -18,5 +18,12 @@ namespace JetWay.DataAccess
         public DbSet<Booking> Bookings { get; set; } = null!;
         public DbSet<Passenger> Passengers { get; set; } = null!;
         public DbSet<Payment> Payments { get; set; } = null!;
+
+        protected override void OnModelCreating(ModelBuilder modelBuilder)
+        {
+            modelBuilder.Entity<Airport>().HasIndex(a => a.Code).IsUnique();
+            modelBuilder.Entity<User>().HasIndex(u => u.Email).IsUnique();
+            modelBuilder.Entity<Booking>().HasIndex(b => b.Pnr).IsUnique();
+        }
     }
 }
