@@ -12,10 +12,12 @@ namespace JetWay.Business.Services
         private const string PnrChars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
 
         private readonly AppDbContext _context;
+        private readonly IEmailService _emailService;
 
-        public BookingService(AppDbContext context)
+        public BookingService(AppDbContext context, IEmailService emailService)
         {
             _context = context;
+            _emailService = emailService;
         }
 
         public async Task<(BookingDto? Booking, string? Error)> CreateAsync(CreateBookingDto dto, int? userId)
@@ -104,6 +106,11 @@ namespace JetWay.Business.Services
             await _context.SaveChangesAsync();
 
             BookingDto? result = await FindByPnrAsync(booking.Pnr);
+
+            if (result != null)
+            {
+                await _emailService.SendBookingConfirmationAsync(result);
+            }
 
             return (result, null);
         }
