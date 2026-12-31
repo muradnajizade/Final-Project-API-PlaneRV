@@ -59,6 +59,13 @@ namespace JetWay.DataAccess
                 .HasOne(p => p.Booking)
                 .WithOne(b => b.Payment)
                 .HasForeignKey<Payment>(p => p.BookingId);
+
+            modelBuilder.Entity<Flight>().Property(f => f.BasePrice).HasPrecision(18, 2);
+            modelBuilder.Entity<Flight>().Property(f => f.PreferredSeatFee).HasPrecision(18, 2);
+            modelBuilder.Entity<Flight>().Property(f => f.LegroomSeatFee).HasPrecision(18, 2);
+            modelBuilder.Entity<Booking>().Property(b => b.TotalAmount).HasPrecision(18, 2);
+            modelBuilder.Entity<Passenger>().Property(p => p.SeatFee).HasPrecision(18, 2);
+            modelBuilder.Entity<Payment>().Property(p => p.Amount).HasPrecision(18, 2);
         }
     }
 }
