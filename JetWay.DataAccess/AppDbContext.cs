@@ -1,3 +1,4 @@
+using JetWay.DataAccess.Seed;
 using JetWay.Entities;
 using Microsoft.EntityFrameworkCore;
 
@@ -66,6 +67,11 @@ namespace JetWay.DataAccess
             modelBuilder.Entity<Booking>().Property(b => b.TotalAmount).HasPrecision(18, 2);
             modelBuilder.Entity<Passenger>().Property(p => p.SeatFee).HasPrecision(18, 2);
             modelBuilder.Entity<Payment>().Property(p => p.Amount).HasPrecision(18, 2);
+
+            modelBuilder.Entity<Airport>().HasData(SeedData.GetAirports());
+            modelBuilder.Entity<Route>().HasData(SeedData.GetRoutes());
+            modelBuilder.Entity<Flight>().HasData(SeedData.GetFlights());
+            modelBuilder.Entity<Schedule>().HasData(SeedData.GetSchedules());
         }
     }
 }
