@@ -24,6 +24,18 @@ namespace JetWay.DataAccess
             modelBuilder.Entity<Airport>().HasIndex(a => a.Code).IsUnique();
             modelBuilder.Entity<User>().HasIndex(u => u.Email).IsUnique();
             modelBuilder.Entity<Booking>().HasIndex(b => b.Pnr).IsUnique();
+
+            modelBuilder.Entity<Route>()
+                .HasOne(r => r.DepartureAirport)
+                .WithMany()
+                .HasForeignKey(r => r.DepartureAirportId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            modelBuilder.Entity<Route>()
+                .HasOne(r => r.ArrivalAirport)
+                .WithMany()
+                .HasForeignKey(r => r.ArrivalAirportId)
+                .OnDelete(DeleteBehavior.Restrict);
         }
     }
 }
