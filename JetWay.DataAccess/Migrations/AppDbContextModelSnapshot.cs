@@ -48,6 +48,99 @@ namespace JetWay.DataAccess.Migrations
                         .IsUnique();
 
                     b.ToTable("Airports");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            City = "Baku",
+                            Code = "GYD",
+                            Country = "Azerbaijan"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            City = "Istanbul",
+                            Code = "IST",
+                            Country = "Türkiye"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            City = "Dubai",
+                            Code = "DXB",
+                            Country = "UAE"
+                        },
+                        new
+                        {
+                            Id = 4,
+                            City = "London",
+                            Code = "LHR",
+                            Country = "UK"
+                        },
+                        new
+                        {
+                            Id = 5,
+                            City = "Tbilisi",
+                            Code = "TBS",
+                            Country = "Georgia"
+                        },
+                        new
+                        {
+                            Id = 6,
+                            City = "Paris",
+                            Code = "CDG",
+                            Country = "France"
+                        },
+                        new
+                        {
+                            Id = 7,
+                            City = "Rome",
+                            Code = "FCO",
+                            Country = "Italy"
+                        },
+                        new
+                        {
+                            Id = 8,
+                            City = "Moscow",
+                            Code = "SVO",
+                            Country = "Russia"
+                        },
+                        new
+                        {
+                            Id = 9,
+                            City = "New York",
+                            Code = "JFK",
+                            Country = "USA"
+                        },
+                        new
+                        {
+                            Id = 10,
+                            City = "Antalya",
+                            Code = "AYT",
+                            Country = "Türkiye"
+                        },
+                        new
+                        {
+                            Id = 11,
+                            City = "Berlin",
+                            Code = "BER",
+                            Country = "Germany"
+                        },
+                        new
+                        {
+                            Id = 12,
+                            City = "Almaty",
+                            Code = "ALA",
+                            Country = "Kazakhstan"
+                        },
+                        new
+                        {
+                            Id = 13,
+                            City = "Doha",
+                            Code = "DOH",
+                            Country = "Qatar"
+                        });
                 });
 
             modelBuilder.Entity("JetWay.Entities.BlockedSeat", b =>
@@ -166,6 +259,104 @@ namespace JetWay.DataAccess.Migrations
                     b.HasIndex("RouteId");
 
                     b.ToTable("Flights");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Aircraft = "Airbus A320",
+                            Airline = "JetWay Air",
+                            BasePrice = 150m,
+                            LegroomSeatFee = 20m,
+                            Number = "JW 101",
+                            PreferredSeatFee = 10m,
+                            RouteId = 1,
+                            Status = 1
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Aircraft = "Airbus A320",
+                            Airline = "JetWay Air",
+                            BasePrice = 150m,
+                            LegroomSeatFee = 20m,
+                            Number = "JW 102",
+                            PreferredSeatFee = 10m,
+                            RouteId = 2,
+                            Status = 1
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Aircraft = "Embraer E190",
+                            Airline = "Caspian Wings",
+                            BasePrice = 95m,
+                            LegroomSeatFee = 20m,
+                            Number = "CW 305",
+                            PreferredSeatFee = 10m,
+                            RouteId = 3,
+                            Status = 1
+                        },
+                        new
+                        {
+                            Id = 4,
+                            Aircraft = "Boeing 737-800",
+                            Airline = "Gulf Stream Air",
+                            BasePrice = 330m,
+                            LegroomSeatFee = 20m,
+                            Number = "GS 212",
+                            PreferredSeatFee = 10m,
+                            RouteId = 4,
+                            Status = 1
+                        },
+                        new
+                        {
+                            Id = 5,
+                            Aircraft = "Airbus A321",
+                            Airline = "Silk Road Airways",
+                            BasePrice = 260m,
+                            LegroomSeatFee = 20m,
+                            Number = "SR 410",
+                            PreferredSeatFee = 10m,
+                            RouteId = 5,
+                            Status = 2
+                        },
+                        new
+                        {
+                            Id = 6,
+                            Aircraft = "Boeing 737-700",
+                            Airline = "Anatolia Jet",
+                            BasePrice = 210m,
+                            LegroomSeatFee = 20m,
+                            Number = "AJ 520",
+                            PreferredSeatFee = 10m,
+                            RouteId = 6,
+                            Status = 1
+                        },
+                        new
+                        {
+                            Id = 7,
+                            Aircraft = "Boeing 787-8",
+                            Airline = "JetWay Air",
+                            BasePrice = 520m,
+                            LegroomSeatFee = 20m,
+                            Number = "JW 640",
+                            PreferredSeatFee = 10m,
+                            RouteId = 7,
+                            Status = 1
+                        },
+                        new
+                        {
+                            Id = 8,
+                            Aircraft = "Airbus A330",
+                            Airline = "Gulf Stream Air",
+                            BasePrice = 380m,
+                            LegroomSeatFee = 20m,
+                            Number = "GS 733",
+                            PreferredSeatFee = 10m,
+                            RouteId = 8,
+                            Status = 1
+                        });
                 });
 
             modelBuilder.Entity("JetWay.Entities.Passenger", b =>
@@ -279,6 +470,80 @@ namespace JetWay.DataAccess.Migrations
                     b.HasIndex("DepartureAirportId");
 
                     b.ToTable("Routes");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            ArrivalAirportId = 2,
+                            DepartureAirportId = 1,
+                            DistanceKm = 1830,
+                            DurationMinutes = 185,
+                            IsActive = true
+                        },
+                        new
+                        {
+                            Id = 2,
+                            ArrivalAirportId = 1,
+                            DepartureAirportId = 2,
+                            DistanceKm = 1830,
+                            DurationMinutes = 190,
+                            IsActive = true
+                        },
+                        new
+                        {
+                            Id = 3,
+                            ArrivalAirportId = 5,
+                            DepartureAirportId = 1,
+                            DistanceKm = 480,
+                            DurationMinutes = 60,
+                            IsActive = true
+                        },
+                        new
+                        {
+                            Id = 4,
+                            ArrivalAirportId = 3,
+                            DepartureAirportId = 1,
+                            DistanceKm = 2350,
+                            DurationMinutes = 230,
+                            IsActive = true
+                        },
+                        new
+                        {
+                            Id = 5,
+                            ArrivalAirportId = 12,
+                            DepartureAirportId = 1,
+                            DistanceKm = 2960,
+                            DurationMinutes = 285,
+                            IsActive = false
+                        },
+                        new
+                        {
+                            Id = 6,
+                            ArrivalAirportId = 10,
+                            DepartureAirportId = 1,
+                            DistanceKm = 2120,
+                            DurationMinutes = 215,
+                            IsActive = true
+                        },
+                        new
+                        {
+                            Id = 7,
+                            ArrivalAirportId = 4,
+                            DepartureAirportId = 1,
+                            DistanceKm = 4120,
+                            DurationMinutes = 390,
+                            IsActive = true
+                        },
+                        new
+                        {
+                            Id = 8,
+                            ArrivalAirportId = 13,
+                            DepartureAirportId = 1,
+                            DistanceKm = 2260,
+                            DurationMinutes = 225,
+                            IsActive = true
+                        });
                 });
 
             modelBuilder.Entity("JetWay.Entities.Schedule", b =>
@@ -316,6 +581,85 @@ namespace JetWay.DataAccess.Migrations
                     b.HasIndex("FlightId");
 
                     b.ToTable("Schedules");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            ArrivalTime = new TimeOnly(11, 40, 0),
+                            DaysOfWeek = "1,2,3,4,5,6,7",
+                            DepartureTime = new TimeOnly(9, 15, 0),
+                            FlightId = 1,
+                            IsActive = true,
+                            ValidFrom = new DateOnly(2027, 1, 1),
+                            ValidTo = new DateOnly(2027, 12, 31)
+                        },
+                        new
+                        {
+                            Id = 2,
+                            ArrivalTime = new TimeOnly(15, 30, 0),
+                            DaysOfWeek = "1,2,3,4,5,6,7",
+                            DepartureTime = new TimeOnly(13, 0, 0),
+                            FlightId = 2,
+                            IsActive = true,
+                            ValidFrom = new DateOnly(2027, 1, 1),
+                            ValidTo = new DateOnly(2027, 12, 31)
+                        },
+                        new
+                        {
+                            Id = 3,
+                            ArrivalTime = new TimeOnly(9, 5, 0),
+                            DaysOfWeek = "1,3,5,7",
+                            DepartureTime = new TimeOnly(8, 0, 0),
+                            FlightId = 3,
+                            IsActive = true,
+                            ValidFrom = new DateOnly(2027, 1, 1),
+                            ValidTo = new DateOnly(2027, 12, 31)
+                        },
+                        new
+                        {
+                            Id = 4,
+                            ArrivalTime = new TimeOnly(6, 55, 0),
+                            DaysOfWeek = "2,4,6",
+                            DepartureTime = new TimeOnly(3, 10, 0),
+                            FlightId = 4,
+                            IsActive = true,
+                            ValidFrom = new DateOnly(2027, 1, 1),
+                            ValidTo = new DateOnly(2027, 12, 31)
+                        },
+                        new
+                        {
+                            Id = 5,
+                            ArrivalTime = new TimeOnly(2, 30, 0),
+                            DaysOfWeek = "5",
+                            DepartureTime = new TimeOnly(21, 45, 0),
+                            FlightId = 5,
+                            IsActive = false,
+                            ValidFrom = new DateOnly(2027, 3, 1),
+                            ValidTo = new DateOnly(2027, 10, 31)
+                        },
+                        new
+                        {
+                            Id = 6,
+                            ArrivalTime = new TimeOnly(10, 55, 0),
+                            DaysOfWeek = "1,4,6,7",
+                            DepartureTime = new TimeOnly(7, 20, 0),
+                            FlightId = 6,
+                            IsActive = true,
+                            ValidFrom = new DateOnly(2027, 5, 1),
+                            ValidTo = new DateOnly(2027, 10, 15)
+                        },
+                        new
+                        {
+                            Id = 7,
+                            ArrivalTime = new TimeOnly(6, 45, 0),
+                            DaysOfWeek = "3,6",
+                            DepartureTime = new TimeOnly(2, 15, 0),
+                            FlightId = 7,
+                            IsActive = true,
+                            ValidFrom = new DateOnly(2027, 1, 1),
+                            ValidTo = new DateOnly(2027, 12, 31)
+                        });
                 });
 
             modelBuilder.Entity("JetWay.Entities.User", b =>
