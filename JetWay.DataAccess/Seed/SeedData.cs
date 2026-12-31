@@ -39,5 +39,20 @@ namespace JetWay.DataAccess.Seed
                 new Route { Id = 8, DepartureAirportId = 1, ArrivalAirportId = 13, DistanceKm = 2260, DurationMinutes = 225, IsActive = true }
             };
         }
+
+        public static Flight[] GetFlights()
+        {
+            return new Flight[]
+            {
+                new Flight { Id = 1, Number = "JW 101", Airline = "JetWay Air", Aircraft = "Airbus A320", BasePrice = 150, RouteId = 1, Status = FlightStatus.Active },
+                new Flight { Id = 2, Number = "JW 102", Airline = "JetWay Air", Aircraft = "Airbus A320", BasePrice = 150, RouteId = 2, Status = FlightStatus.Active },
+                new Flight { Id = 3, Number = "CW 305", Airline = "Caspian Wings", Aircraft = "Embraer E190", BasePrice = 95, RouteId = 3, Status = FlightStatus.Active },
+                new Flight { Id = 4, Number = "GS 212", Airline = "Gulf Stream Air", Aircraft = "Boeing 737-800", BasePrice = 330, RouteId = 4, Status = FlightStatus.Active },
+                new Flight { Id = 5, Number = "SR 410", Airline = "Silk Road Airways", Aircraft = "Airbus A321", BasePrice = 260, RouteId = 5, Status = FlightStatus.Cancelled },
+                new Flight { Id = 6, Number = "AJ 520", Airline = "Anatolia Jet", Aircraft = "Boeing 737-700", BasePrice = 210, RouteId = 6, Status = FlightStatus.Active },
+                new Flight { Id = 7, Number = "JW 640", Airline = "JetWay Air", Aircraft = "Boeing 787-8", BasePrice = 520, RouteId = 7, Status = FlightStatus.Active },
+                new Flight { Id = 8, Number = "GS 733", Airline = "Gulf Stream Air", Aircraft = "Airbus A330", BasePrice = 380, RouteId = 8, Status = FlightStatus.Active }
+            };
+        }
     }
 }
