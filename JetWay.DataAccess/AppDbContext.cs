@@ -1,0 +1,22 @@
+using JetWay.Entities;
+using Microsoft.EntityFrameworkCore;
+
+namespace JetWay.DataAccess
+{
+    public class AppDbContext : DbContext
+    {
+        public AppDbContext(DbContextOptions<AppDbContext> options) : base(options)
+        {
+        }
+
+        public DbSet<Airport> Airports { get; set; } = null!;
+        public DbSet<Route> Routes { get; set; } = null!;
+        public DbSet<Flight> Flights { get; set; } = null!;
+        public DbSet<Schedule> Schedules { get; set; } = null!;
+        public DbSet<BlockedSeat> BlockedSeats { get; set; } = null!;
+        public DbSet<User> Users { get; set; } = null!;
+        public DbSet<Booking> Bookings { get; set; } = null!;
+        public DbSet<Passenger> Passengers { get; set; } = null!;
+        public DbSet<Payment> Payments { get; set; } = null!;
+    }
+}
